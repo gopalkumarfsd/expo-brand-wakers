@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound() { return <main style={{minHeight:"70vh",display:"grid",placeItems:"center",padding:"2rem",textAlign:"center"}}><div><p style={{color:"#ef4f25",fontWeight:700}}>404</p><h1>Page not found</h1><p>The page you are looking for may have moved or no longer exists.</p><Link href="/" style={{color:"#ef4f25",fontWeight:700}}>Return to home</Link></div></main>; }
