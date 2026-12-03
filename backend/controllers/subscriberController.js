@@ -15,7 +15,7 @@ const subscribeUser = async (req, res) => {
       return res.status(400).json({ success: false, error: 'This email is already subscribed!' });
     }
 
-    const newSubscriber = await Subscriber({ email });
+    const newSubscriber = await Subscriber({ email });  
     await newSubscriber.save();
 
     res.status(201).json({
