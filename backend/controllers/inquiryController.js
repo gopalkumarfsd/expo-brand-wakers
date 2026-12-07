@@ -171,7 +171,7 @@ const adminEmailLayout = (content) => `
               <p style="margin:0 0 8px;font-size:20px;line-height:1.5;font-weight:800;text-align:center;">
                 <span style="color:#ffffff;">EXPO </span><span style="color:#ef4f25;">BRAND WAKERS</span>
               </p>
-
+             
               <p style="margin:0;font-size:12px;line-height:1.8;letter-spacing:1.2px;text-align:center;">
                 <span style="color:#ef4f25;">EXHIBITION</span><span style="color:#d1d1d1;"> • </span><span style="color:#ffffff;">BRANDING</span><span style="color:#d1d1d1;"> • </span><span style="color:#ef4f25;">EXPERIENCE</span>
               </p>
