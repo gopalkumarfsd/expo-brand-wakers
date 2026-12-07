@@ -15,7 +15,10 @@ const adminActivitySchema = new mongoose.Schema(
   'inquiry_crm_updated',
   'portfolio_created',
   'portfolio_updated',
-  'portfolio_deleted'
+  'portfolio_deleted',
+  'country_project_created',
+  'country_project_updated',
+  'country_project_deleted'
 
       ]
     },
@@ -40,7 +43,8 @@ const adminActivitySchema = new mongoose.Schema(
         'inquiry',
         'subscriber',
         'system',
-        'portfolio'
+        'portfolio',
+        'country_project'
       ],
       default: 'system'
     },

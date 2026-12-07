@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import * as XLSX from "xlsx";
 import PortfolioManagement from "../components/admin/PortfolioManagement";
 import GalleryManagement from "../components/admin/GalleryManagement";
+import CountryProjectsManagement from "../components/admin/CountryProjectsManagement";
 
 import {
   Mail,
@@ -31,6 +32,7 @@ import {
   Activity,
   CheckCheck,
   ImagePlus,
+  Globe2,
 } from "lucide-react";
 import Link from "../components/NextLink.jsx";
 
@@ -1185,6 +1187,21 @@ export default function AdminDashboard() {
             <ImagePlus size={18} className={activeTab === "gallery" ? "text-[#ef4f25]" : ""} />
             Gallery Management
           </button>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab("country-projects");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-sm font-semibold transition ${
+              activeTab === "country-projects"
+                ? "border-white/[0.08] bg-white/[0.05] text-white"
+                : "border-transparent text-gray-500 hover:bg-white/[0.04] hover:text-white"
+            }`}
+          >
+            <Globe2 size={18} className={activeTab === "country-projects" ? "text-[#ef4f25]" : ""} />
+            Country Projects
+          </button>
         </nav>
         <div className="mt-auto rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
           <div className="mb-3 flex items-center gap-2">
@@ -1254,6 +1271,12 @@ export default function AdminDashboard() {
           className={`shrink-0 rounded-xl px-3 py-2 text-xs font-bold ${activeTab === "gallery" ? "bg-white/10 text-white" : "text-gray-500"}`}
         >
           Gallery
+        </button>
+        <button
+          onClick={() => { setActiveTab("country-projects"); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+          className={`shrink-0 rounded-xl px-3 py-2 text-xs font-bold ${activeTab === "country-projects" ? "bg-white/10 text-white" : "text-gray-500"}`}
+        >
+          Country Projects
         </button>
       </div>
 
@@ -1335,6 +1358,8 @@ export default function AdminDashboard() {
         )}
 
         {activeTab === "gallery" && <GalleryManagement />}
+
+        {activeTab === "country-projects" && <CountryProjectsManagement />}
 
         {/* ==================================================
             OVERVIEW CARDS

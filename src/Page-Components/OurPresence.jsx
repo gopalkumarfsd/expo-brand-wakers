@@ -16,6 +16,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import ExpoBrand from "../assets/EXPO Brand.png";
 import { useLanguage } from "../i18n/LanguageProvider";
+import presenceCountryData from "../data/presenceCountries.js";
 
 const images = {
   hero:
@@ -197,10 +198,16 @@ export default function OurPresencePage() {
       <section className="bg-[#f5f5f6] py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-[1600px] px-[clamp(1.25rem,5vw,6rem)]">
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 2xl:gap-6">
-            {presenceCountries.map((item) => (
-              <div
+            {presenceCountries.map((item) => {
+              const slug = presenceCountryData.find(
+                (country) => country.country === item.country,
+              )?.slug;
+              return (
+              <Link
                 key={item.country}
-                className="group overflow-hidden rounded-2xl border border-white/10 bg-[#0f0f0f] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#ef4f25]/70 hover:shadow-2xl hover:shadow-[#ef4f25]/15"
+                to={`/our-presence/${slug}`}
+                aria-label={`${t("View projects in")} ${t(item.country)}`}
+                className="group overflow-hidden rounded-2xl border border-white/10 bg-[#0f0f0f] text-left transition-all duration-300 hover:-translate-y-1.5 hover:border-[#ef4f25]/70 hover:shadow-2xl hover:shadow-[#ef4f25]/15"
               >
                 <div className="relative h-48 overflow-hidden sm:h-52">
                   <img
@@ -216,9 +223,13 @@ export default function OurPresencePage() {
                     <Globe2 size={13} />
                     {t(item.country)}
                   </div>
+                  <div className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-black/85 px-3 py-1.5 text-[11px] font-bold text-white backdrop-blur-md">
+                    {t("View Projects")} <ArrowRight size={13} />
+                  </div>
                 </div>
-              </div>
-            ))}
+              </Link>
+              );
+            })}
           </div>
         </div>
       </section>

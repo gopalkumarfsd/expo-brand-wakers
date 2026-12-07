@@ -105,6 +105,7 @@ app.use("/api", visitorRoutes);
 
 app.use("/api/portfolio", require("./routes/portfolioRoutes"));
 app.use("/api/gallery", require("./routes/galleryRoutes"));
+app.use("/api/country-projects", require("./routes/countryProjectRoutes"));
 
 /* =====================================================
    BASIC ROUTE

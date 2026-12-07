@@ -15,6 +15,10 @@ import { useRouter } from "next/navigation";
 import mapImg from "../assets/Map.png";
 import { useLanguage } from "../i18n/LanguageProvider";
 
+const API_BASE =
+  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ||
+  "http://localhost:5001";
+
 const locations = [
   {
     id: "usa",
@@ -25,7 +29,6 @@ const locations = [
     address: "New York, NY, United States",
     phone: "+1 (555) 019-2834",
     email: "usa@expobrandwakers.com",
-    projects: 120,
   },
   {
     id: "uk",
@@ -36,7 +39,6 @@ const locations = [
     address: "London, United Kingdom",
     phone: "+44 20 7946 0912",
     email: "uk@expobrandwakers.com",
-    projects: 85,
   },
   {
     id: "france",
@@ -47,7 +49,6 @@ const locations = [
     address: "Paris, France",
     phone: "+33 1 42 68 53 00",
     email: "france@expobrandwakers.com",
-    projects: 65,
   },
   {
     id: "spain",
@@ -58,7 +59,6 @@ const locations = [
     address: "Madrid / Barcelona, Spain",
     phone: "+34 91 123 4567",
     email: "spain@expobrandwakers.com",
-    projects: 50,
   },
   {
     id: "germany",
@@ -69,7 +69,6 @@ const locations = [
     address: "Frankfurt, Germany",
     phone: "+49 69 1234 5678",
     email: "germany@expobrandwakers.com",
-    projects: 95,
   },
   {
     id: "netherlands",
@@ -80,7 +79,6 @@ const locations = [
     address: "Amsterdam, Netherlands",
     phone: "+31 20 123 4567",
     email: "netherlands@expobrandwakers.com",
-    projects: 40,
   },
   {
     id: "poland",
@@ -91,7 +89,6 @@ const locations = [
     address: "Warsaw, Poland",
     phone: "+48 22 123 4567",
     email: "poland@expobrandwakers.com",
-    projects: 35,
   },
   {
     id: "uae",
@@ -102,7 +99,6 @@ const locations = [
     address: "Dubai World Trade Centre, UAE",
     phone: "+971 4 123 4567",
     email: "uae@expobrandwakers.com",
-    projects: 160,
   },
   {
     id: "india",
@@ -113,7 +109,6 @@ const locations = [
     address: "New Delhi / Mumbai, India",
     phone: "+91 98765 43210",
     email: "india@expobrandwakers.com",
-    projects: 250,
   },
   {
     id: "italy",
@@ -124,7 +119,6 @@ const locations = [
     address: "Milan, Italy",
     phone: "+39 02 1234 5678",
     email: "italy@expobrandwakers.com",
-    projects: 45,
   },
 ];
 
@@ -166,7 +160,27 @@ const connections = [
 function Presence() {
   const { t } = useLanguage();
   const [activeLoc, setActiveLoc] = useState(null);
+  const [projectCounts, setProjectCounts] = useState(null);
   const router = useRouter();
+
+  useEffect(() => {
+    let active = true;
+    fetch(`${API_BASE}/api/country-projects/counts`, { cache: "no-store" })
+      .then(async (response) => {
+        const result = await response.json();
+        if (!response.ok || !result.success) {
+          throw new Error(result.error || "Unable to load project counts.");
+        }
+        if (active) setProjectCounts(result.data);
+      })
+      .catch((error) => {
+        console.error("Presence project count load failed:", error);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (!activeLoc) return;
@@ -396,9 +410,17 @@ function Presence() {
                   {t(activeLoc.name)} {t("Office")}
                 </h3>
 
-                <p className="mt-1 text-sm font-bold text-[#ef4f25]">
-                  {activeLoc.projects}+ {t("Projects Completed")}
-                </p>
+                <Link
+                  to={`/our-presence/${activeLoc.id}`}
+                  onClick={() => setActiveLoc(null)}
+                  className="mt-1 inline-flex items-center gap-1 text-sm font-bold text-[#ef4f25] transition-colors hover:text-[#d8431f]"
+                >
+                  {projectCounts
+                    ? projectCounts[activeLoc.id] || 0
+                    : "…"}{" "}
+                  {t("Projects Completed")}
+                  <ArrowUpRight size={14} />
+                </Link>
               </div>
             </div>
 
