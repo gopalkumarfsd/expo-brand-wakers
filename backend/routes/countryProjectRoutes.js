@@ -12,7 +12,7 @@ const COUNTRIES = [
   "poland",
   "netherlands",
   "uk",
-  "usa",
+  "usa",    
   "uae",
   "italy",
   "spain",
@@ -54,7 +54,7 @@ async function logActivity(req, action, project) {
   try {
     await AdminActivity.create({
       type: `country_project_${action}`,
-      title: `Country project ${action}`,
+      title: `Country project ${action}`,     
       message: `${action} project in "${project.country}"`,
       entityType: "country_project",
       entityId: String(project._id),
@@ -73,9 +73,9 @@ router.get("/counts", async (req, res) => {
       { $match: { isPublished: true } },
       { $group: { _id: "$country", count: { $sum: 1 } } },
     ]);
-    const counts = Object.fromEntries(COUNTRIES.map((country) => [country, 0]));
+    const counts = Object.fromEntries(COUNTRIES.map((country) => [country, 0]));  
     for (const item of grouped) counts[item._id] = item.count;
-    return res.json({ success: true, data: counts });
+    return res.json({ success: true, data: counts });  
   } catch (error) {
     console.error("Country project counts fetch failed:", error.message);
     return res.status(500).json({ success: false, error: "Unable to load project counts." });
@@ -129,7 +129,7 @@ router.get("/admin/all", adminAuth, async (req, res) => {
     return res.json({ success: true, count: data.length, data });
   } catch (error) {
     console.error("Admin country projects fetch failed:", error.message);
-    return res.status(500).json({ success: false, error: "Unable to load country project management." });
+    return res.status(500).json({ success: false, error: "Unable to load country project management." }); 
   }
 });
 

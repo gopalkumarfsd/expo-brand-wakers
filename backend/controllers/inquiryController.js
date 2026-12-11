@@ -6,12 +6,12 @@ const sendEmail = require("../utils/sendEmail");
 const escapeHtml = (value = "") =>
   String(value).replace(
     /[&<>"']/g,
-    (char) =>
+    (char) => 
       ({
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
-        '"': "&quot;",
+        '"': "&quot;", 
         "'": "&#39;",
       })[char]
   );
@@ -192,8 +192,7 @@ const adminEmailLayout = (content) => `
 
 const createInquiry = async (req, res) => {
   try {
-    const { name, email, phone, service, message } = req.body;
-
+    const { name, email, phone, service, message } = req.body; 
     // Validate required fields.
     if (!name || !email || !service || !message) {
       return res.status(400).json({
@@ -226,7 +225,7 @@ const createInquiry = async (req, res) => {
     } catch (activityError) {
       console.error(
         "Inquiry activity save failed:",
-        activityError.message
+        activityError.message 
       );
     }
 

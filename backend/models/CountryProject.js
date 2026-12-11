@@ -27,7 +27,7 @@ const countryProjectSchema = new mongoose.Schema(
     },
     title: { type: String, trim: true, maxlength: 150, default: "" },
     altText: { type: String, trim: true, maxlength: 250, default: "" },
-    displayOrder: { type: Number, default: 0, min: 0, max: 100000 },
+    displayOrder: { type: Number, default: 0, min: 0, max: 100000 }, 
     isPublished: { type: Boolean, default: true, index: true },
   },
   { timestamps: true },
