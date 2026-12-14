@@ -4,6 +4,7 @@ import * as XLSX from "xlsx";
 import PortfolioManagement from "../components/admin/PortfolioManagement";
 import GalleryManagement from "../components/admin/GalleryManagement";
 import CountryProjectsManagement from "../components/admin/CountryProjectsManagement";
+import ContentManagement from "../components/admin/ContentManagement";
 
 import {
   Mail,
@@ -33,6 +34,7 @@ import {
   CheckCheck,
   ImagePlus,
   Globe2,
+  FileText,
 } from "lucide-react";
 import Link from "../components/NextLink.jsx";
 
@@ -1202,6 +1204,21 @@ export default function AdminDashboard() {
             <Globe2 size={18} className={activeTab === "country-projects" ? "text-[#ef4f25]" : ""} />
             Country Projects
           </button>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab("content");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-sm font-semibold transition ${
+              activeTab === "content"
+                ? "border-white/[0.08] bg-white/[0.05] text-white"
+                : "border-transparent text-gray-500 hover:bg-white/[0.04] hover:text-white"
+            }`}
+          >
+            <FileText size={18} className={activeTab === "content" ? "text-[#ef4f25]" : ""} />
+            Website Content
+          </button>
         </nav>
         <div className="mt-auto rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
           <div className="mb-3 flex items-center gap-2">
@@ -1277,6 +1294,12 @@ export default function AdminDashboard() {
           className={`shrink-0 rounded-xl px-3 py-2 text-xs font-bold ${activeTab === "country-projects" ? "bg-white/10 text-white" : "text-gray-500"}`}
         >
           Country Projects
+        </button>
+        <button
+          onClick={() => { setActiveTab("content"); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+          className={`shrink-0 rounded-xl px-3 py-2 text-xs font-bold ${activeTab === "content" ? "bg-white/10 text-white" : "text-gray-500"}`}
+        >
+          Website Content
         </button>
       </div>
 
@@ -1360,6 +1383,8 @@ export default function AdminDashboard() {
         {activeTab === "gallery" && <GalleryManagement />}
 
         {activeTab === "country-projects" && <CountryProjectsManagement />}
+
+        {activeTab === "content" && <ContentManagement />}
 
         {/* ==================================================
             OVERVIEW CARDS

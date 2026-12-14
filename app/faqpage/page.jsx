@@ -1,4 +1,5 @@
 import FaqPage from "../../src/Page-Components/FaqPage.jsx";
+import CmsPage from "../../src/components/CmsPage.jsx";
 
 export const metadata = {
   alternates: { canonical: "/faqpage" },
@@ -7,4 +8,6 @@ export const metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function Page() { return <FaqPage />; }
+export default function Page() {
+  return <CmsPage contentKey="faq" fallback={<FaqPage />} />;
+}

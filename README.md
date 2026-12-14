@@ -139,7 +139,29 @@ The backend exposes routes for:
 - `/api/admin`
 - `/api/portfolio`
 - `/api/gallery`
+- `/api/content`
 - Visitor and website statistics routes under `/api`
+
+### Website Content CMS
+
+The admin dashboard includes a **Website Content** editor for all public pages.
+Each page is stored as a JSON object under a unique page key. The public
+website loads the published JSON and falls back to the existing page component
+when no published content exists.
+
+Supported page keys:
+
+- `home`
+- `about`
+- `contact`
+- `faq`
+- `privacy`
+- `terms`
+- `our-presence`
+- `our-work`
+- `exhibition-stand-design`
+- `graphic-design-brand-identity`
+- `web-social-digital-branding`
 
 ## Security Configuration
 

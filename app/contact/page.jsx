@@ -1,4 +1,5 @@
 import ContactPage from "../../src/Page-Components/ContactPage.jsx";
+import CmsPage from "../../src/components/CmsPage.jsx";
 
 export const metadata = {
   alternates: { canonical: "/contact" },
@@ -7,4 +8,6 @@ export const metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function Page() { return <ContactPage />; }
+export default function Page() {
+  return <CmsPage contentKey="contact" fallback={<ContactPage />} />;
+}

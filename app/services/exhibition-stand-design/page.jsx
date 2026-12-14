@@ -1,4 +1,5 @@
 import ExhibitionStandPage from "../../../src/Page-Components/ExhibitionStandPage.jsx";
+import CmsPage from "../../../src/components/CmsPage.jsx";
 
 export const metadata = {
   alternates: { canonical: "/services/exhibition-stand-design" },
@@ -7,4 +8,11 @@ export const metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function Page() { return <ExhibitionStandPage />; }
+export default function Page() {
+  return (
+    <CmsPage
+      contentKey="exhibition-stand-design"
+      fallback={<ExhibitionStandPage />}
+    />
+  );
+}

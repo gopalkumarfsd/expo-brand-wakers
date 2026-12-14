@@ -1,4 +1,5 @@
 import TermsConditions from "../../src/Page-Components/TermsConditions.jsx";
+import CmsPage from "../../src/components/CmsPage.jsx";
 
 export const metadata = {
   alternates: { canonical: "/terms" },
@@ -7,4 +8,6 @@ export const metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function Page() { return <TermsConditions />; }
+export default function Page() {
+  return <CmsPage contentKey="terms" fallback={<TermsConditions />} />;
+}

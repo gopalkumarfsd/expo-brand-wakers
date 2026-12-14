@@ -1,4 +1,5 @@
 import OurWorkPage from "../../src/Page-Components/OurWorkPage.jsx";
+import CmsPage from "../../src/components/CmsPage.jsx";
 
 export const metadata = {
   alternates: { canonical: "/our-work" },
@@ -7,4 +8,6 @@ export const metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function Page() { return <OurWorkPage />; }
+export default function Page() {
+  return <CmsPage contentKey="our-work" fallback={<OurWorkPage />} />;
+}

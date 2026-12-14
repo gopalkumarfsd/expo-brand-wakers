@@ -1,4 +1,5 @@
 import OurPresence from "../../src/Page-Components/OurPresence.jsx";
+import CmsPage from "../../src/components/CmsPage.jsx";
 
 export const metadata = {
   alternates: { canonical: "/our-presence" },
@@ -7,4 +8,6 @@ export const metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function Page() { return <OurPresence />; }
+export default function Page() {
+  return <CmsPage contentKey="our-presence" fallback={<OurPresence />} />;
+}

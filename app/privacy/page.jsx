@@ -1,4 +1,5 @@
 import PrivacyPolicy from "../../src/Page-Components/PrivacyPolicy.jsx";
+import CmsPage from "../../src/components/CmsPage.jsx";
 
 export const metadata = {
   alternates: { canonical: "/privacy" },
@@ -7,4 +8,6 @@ export const metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function Page() { return <PrivacyPolicy />; }
+export default function Page() {
+  return <CmsPage contentKey="privacy" fallback={<PrivacyPolicy />} />;
+}

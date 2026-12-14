@@ -1,4 +1,5 @@
 import GraphicDesignPage from "../../../src/Page-Components/GraphicDesignPage.jsx";
+import CmsPage from "../../../src/components/CmsPage.jsx";
 
 export const metadata = {
   alternates: { canonical: "/services/graphic-design-brand-identity" },
@@ -7,4 +8,11 @@ export const metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function Page() { return <GraphicDesignPage />; }
+export default function Page() {
+  return (
+    <CmsPage
+      contentKey="graphic-design-brand-identity"
+      fallback={<GraphicDesignPage />}
+    />
+  );
+}
